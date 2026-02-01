@@ -1,13 +1,111 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>&hearts;&hearts;&hearts;</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: pink;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      padding: 0 15px;
+    }
+
+    img {
+      width: 300px;
+      margin-bottom: 25px;
+      border-radius: 12px;
+    }
+
+    button {
+      padding: 12px 22px;
+      margin: 10px;
+      font-size: 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #555;
+      color: white;
+    }
+
+    /* GROS BOUTON RETRY */
+    #retryBtn {
+      display: none;
+      background-color: #000;
+      color: white;
+      font-size: 32px;
+      padding: 20px 40px;
+      margin-top: 20px;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>
+    Mme Amandine Marie Danielle Gentelet veux-tu être ma Valentine ?
+  </h1>
+
+  <!-- GIF -->
+  <img
+    id="gif"
+    src="https://i.makeagif.com/media/1-24-2024/PUNhaB.gif"
+    alt="Valentine gif"
+  />
+
+  <div id="choiceButtons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 💔</button>
+  </div>
+
+  <!-- RETRY -->
+  <button id="retryBtn">RETRY 😈</button>
+
+  <script>
+    const gif = document.getElementById("gif");
+    const retryBtn = document.getElementById("retryBtn");
+
+    // OUI
+    document.getElementById("yesBtn").onclick = () => {
+      gif.src =
+        "https://media.tenor.com/7s8XK8D7V1YAAAAC/cat-hug.gif";
+      retryBtn.style.display = "none";
+    };
+
+    // NON
+    document.getElementById("noBtn").onclick = () => {
+      gif.src =
+        "https://media.tenor.com/_Lw5P0J2GJYAAAAC/whatever.gif";
+      retryBtn.style.display = "inline-block";
+    };
+
+    // RETRY
+    retryBtn.onclick = () => {
+      gif.src =
+        "https://i.makeagif.com/media/1-24-2024/PUNhaB.gif";
+      retryBtn.style.display = "none";
+    };
+  </script>
+
+</body>
 </html>
